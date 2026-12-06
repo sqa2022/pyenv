@@ -1,0 +1,347 @@
+{
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "bash": "5.2.21(1)-release",
+  "core": "0d59b8fb3e099796e88ec77fc3cd8415b54f1553",
+  "virtualenv": "88e2fc56ccaddc4d702938473257ac0208dad078",
+  "hooks": [
+    "conda.bash",
+    "python-config.bash",
+    "system-site-packages.bash"
+  ],
+  "operand_matrix": [
+    "bash=5.2.21(1)-release locale=C operands=360 plain_mismatches=298 normalized_mismatches=71 absolute_normalized_mismatches=0 guarded_mismatches=0",
+    "bash=5.2.21(1)-release locale=C.UTF-8 operands=360 plain_mismatches=298 normalized_mismatches=71 absolute_normalized_mismatches=0 guarded_mismatches=0"
+  ],
+  "functional_cases": [
+    {
+      "case": "installed",
+      "status": 0,
+      "hook": "3.12.5",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "nested",
+      "status": 0,
+      "hook": "weave env",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "one trailing slash",
+      "status": 0,
+      "hook": "weave env",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "three trailing slashes",
+      "status": 0,
+      "hook": "weave env",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "dotted segment",
+      "status": 0,
+      "hook": ".",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "parent segment",
+      "status": 0,
+      "hook": "..",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "symlink alias",
+      "status": 0,
+      "hook": "alias",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "alias with slashes",
+      "status": 0,
+      "hook": "alias",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "resolved prefix",
+      "status": 0,
+      "hook": "3.11.9",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "missing first selection",
+      "status": 0,
+      "hook": "3.12.5",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "dash in leaf",
+      "status": 0,
+      "hook": "-tag",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "literal glob",
+      "status": 0,
+      "hook": "a[1]*",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "one trailing LF",
+      "status": 0,
+      "hook": "line",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "two trailing LFs",
+      "status": 0,
+      "hook": "line",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "LF before slash",
+      "status": 0,
+      "hook": "line",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "internal LF",
+      "status": 0,
+      "hook": "mid\nline",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "non ASCII",
+      "status": 0,
+      "hook": "caf\u00e9",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "backslash in leaf",
+      "status": 0,
+      "hook": "back\\slash",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "system hit",
+      "status": 0,
+      "hook": "system",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 0,
+      "basename_guarded": 0
+    },
+    {
+      "case": "failed lookup",
+      "status": 127,
+      "hook": "system",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 0,
+      "basename_guarded": 0
+    },
+    {
+      "case": "virtualenv python-config fallback",
+      "status": 0,
+      "hook": "alias",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "virtualenv site-packages fallback",
+      "status": 0,
+      "hook": "alias",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "relative option-like PYENV_ROOT",
+      "status": 1,
+      "hook": null,
+      "plain_matches": false,
+      "normalized_matches": false,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "root from system prefix",
+      "status": 127,
+      "hook": "/",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    }
+  ],
+  "wall_clock": {
+    "installed": {
+      "median_ms": {
+        "upstream": 14.771,
+        "guarded": 13.928
+      },
+      "median_paired_saving_ms": 0.827,
+      "pairs": 15,
+      "samples_ms": {
+        "upstream": [
+          14.921271,
+          14.834223,
+          14.912932,
+          14.770542,
+          14.856699,
+          14.653483,
+          14.64612,
+          14.728119,
+          14.747748,
+          14.619977,
+          14.713739,
+          14.818254,
+          14.782136,
+          14.824076,
+          14.743141
+        ],
+        "guarded": [
+          13.399155,
+          14.109424,
+          13.993405,
+          14.065469,
+          14.13706,
+          13.962991,
+          13.926406,
+          13.76716,
+          13.8633,
+          13.86012,
+          13.9143,
+          13.928376,
+          13.954979,
+          13.944824,
+          13.889378
+        ]
+      }
+    },
+    "trailing slash": {
+      "median_ms": {
+        "upstream": 14.792,
+        "guarded": 14.803
+      },
+      "median_paired_saving_ms": 0.035,
+      "pairs": 15,
+      "samples_ms": {
+        "upstream": [
+          14.963486,
+          15.238432,
+          14.913209,
+          14.772111,
+          15.014795,
+          14.709523,
+          14.792251,
+          14.691624,
+          14.700272,
+          14.778278,
+          14.857375,
+          14.874336,
+          14.909808,
+          14.654923,
+          14.734288
+        ],
+        "guarded": [
+          14.885554,
+          14.926862,
+          14.783082,
+          14.804413,
+          14.805066,
+          14.674588,
+          14.802741,
+          14.750892,
+          14.744722,
+          14.755408,
+          14.669439,
+          14.909847,
+          14.840611,
+          14.914149,
+          14.634862
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "platform": "macOS-15.8.2-arm64-arm-64bit-Mach-O",
+  "bash": "3.2.57(1)-release",
+  "core": "0d59b8fb3e099796e88ec77fc3cd8415b54f1553",
+  "virtualenv": "88e2fc56ccaddc4d702938473257ac0208dad078",
+  "hooks": [
+    "conda.bash",
+    "python-config.bash",
+    "system-site-packages.bash"
+  ],
+  "operand_matrix": [
+    "bash=3.2.57(1)-release locale=C operands=360 plain_mismatches=298 normalized_mismatches=71 absolute_normalized_mismatches=0 guarded_mismatches=0",
+    "bash=3.2.57(1)-release locale=en_US.UTF-8 operands=360 plain_mismatches=298 normalized_mismatches=71 absolute_normalized_mismatches=0 guarded_mismatches=0"
+  ],
+  "functional_cases": [
+    {
+      "case": "installed",
+      "status": 0,
+      "hook": "3.12.5",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "nested",
+      "status": 0,
+      "hook": "weave env",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "one trailing slash",
+      "status": 0,
+      "hook": "weave env",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "three trailing slashes",
+      "status": 0,
+      "hook": "weave env",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "dotted segment",
+      "status": 0,
+      "hook": ".",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "parent segment",
+      "status": 0,
+      "hook": "..",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "symlink alias",
+      "status": 0,
+      "hook": "alias",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "alias with slashes",
+      "status": 0,
+      "hook": "alias",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "resolved prefix",
+      "status": 0,
+      "hook": "3.11.9",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "missing first selection",
+      "status": 0,
+      "hook": "3.12.5",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "dash in leaf",
+      "status": 0,
+      "hook": "-tag",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "literal glob",
+      "status": 0,
+      "hook": "a[1]*",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "one trailing LF",
+      "status": 0,
+      "hook": "line",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "two trailing LFs",
+      "status": 0,
+      "hook": "line",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "LF before slash",
+      "status": 0,
+      "hook": "line",
+      "plain_matches": false,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "internal LF",
+      "status": 0,
+      "hook": "mid\nline",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "non ASCII",
+      "status": 0,
+      "hook": "caf\u00e9",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "backslash in leaf",
+      "status": 0,
+      "hook": "back\\slash",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    },
+    {
+      "case": "system hit",
+      "status": 0,
+      "hook": "system",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 0,
+      "basename_guarded": 0
+    },
+    {
+      "case": "failed lookup",
+      "status": 127,
+      "hook": "system",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 0,
+      "basename_guarded": 0
+    },
+    {
+      "case": "virtualenv python-config fallback",
+      "status": 0,
+      "hook": "alias",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "virtualenv site-packages fallback",
+      "status": 0,
+      "hook": "alias",
+      "plain_matches": true,
+      "normalized_matches": true,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 0
+    },
+    {
+      "case": "relative option-like PYENV_ROOT",
+      "status": 1,
+      "hook": null,
+      "plain_matches": false,
+      "normalized_matches": false,
+      "guarded_matches": true,
+      "basename_upstream": 1,
+      "basename_guarded": 1
+    }
+  ],
+  "wall_clock": {
+    "installed": {
+      "median_ms": {
+        "upstream": 43.651,
+        "guarded": 42.833
+      },
+      "median_paired_saving_ms": 5.03,
+      "pairs": 15,
+      "samples_ms": {
+        "upstream": [
+          39.38775,
+          40.431042,
+          39.801167,
+          41.387166,
+          41.823458,
+          43.650625,
+          38.52375,
+          66.481917,
+          51.027709,
+          54.520959,
+          51.46775,
+          49.648709,
+          40.471542,
+          50.462958,
+          51.6755
+        ],
+        "guarded": [
+          37.202334,
+          35.40125,
+          39.085209,
+          36.228917,
+          37.27425,
+          37.236583,
+          60.85575,
+          43.639042,
+          42.833042,
+          46.938625,
+          39.982791,
+          42.98875,
+          49.518625,
+          56.306292,
+          389.120083
+        ]
+      }
+    },
+    "trailing slash": {
+      "median_ms": {
+        "upstream": 45.212,
+        "guarded": 44.509
+      },
+      "median_paired_saving_ms": -0.442,
+      "pairs": 15,
+      "samples_ms": {
+        "upstream": [
+          43.989417,
+          38.121375,
+          55.531,
+          38.471042,
+          38.903791,
+          39.276417,
+          36.919375,
+          49.959958,
+          44.584708,
+          49.705583,
+          56.082875,
+          45.212416,
+          55.117708,
+          51.667375,
+          60.248167
+        ],
+        "guarded": [
+          56.949292,
+          53.588875,
+          40.352167,
+          38.493833,
+          38.762084,
+          39.453,
+          39.262542,
+          40.032667,
+          38.30625,
+          44.509084,
+          56.594208,
+          47.378167,
+          61.029458,
+          52.109542,
+          65.40275
+        ]
+      }
+    }
+  }
+}
