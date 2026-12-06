@@ -17,6 +17,9 @@ CORE = "0d59b8fb3e099796e88ec77fc3cd8415b54f1553"
 PLUGIN = "88e2fc56ccaddc4d702938473257ac0208dad078"
 ORIGINAL = '  version="$(basename "$version_path")"'
 PLAIN = '  version=${version_path##*/}'
+NORMALIZED = r"""  while [[ $version_path == ?*/ ]]; do version_path=${version_path%/}; done
+  if [[ $version_path == / ]]; then version=/; else version=${version_path##*/}; fi
+  while [[ $version == *$'\n' ]]; do version=${version%$'\n'}; done"""
 GUARDED = r"""  case $version_path in
     [!/]*|*/|*\\*|*$'\n') version="$(basename "$version_path")" ;;
     *) version=${version_path##*/} ;;
@@ -59,6 +62,7 @@ def main():
     parser.add_argument("plugin", type=Path, help="checkout of the pinned pyenv-virtualenv revision")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--pairs", type=int, default=15)
+    parser.add_argument("--bats", type=Path, help="optional path to the project's Bats 1.10.0 runner")
     args = parser.parse_args()
     plugin = args.plugin.resolve()
     if git(plugin, "rev-parse", "HEAD").decode().strip() != PLUGIN:
@@ -85,8 +89,8 @@ def main():
     results, timings = [], {}
     with tempfile.TemporaryDirectory(prefix="pyenv-basename-") as tmp:
         scratch = Path(tmp).resolve()
-        variants = {key: scratch / key for key in ("upstream", "plain", "guarded")}
-        for key, replacement in (("upstream", ORIGINAL), ("plain", PLAIN), ("guarded", GUARDED)):
+        variants = {key: scratch / key for key in ("upstream", "plain", "normalized", "guarded")}
+        for key, replacement in (("upstream", ORIGINAL), ("plain", PLAIN), ("normalized", NORMALIZED), ("guarded", GUARDED)):
             install_variant(ROOT, variants[key], merged, replacement)
 
         root = scratch / "install"
@@ -170,6 +174,7 @@ def main():
         def check_case(label, version, command, flags, expected_hook, code, local_env=None):
             reference, count = capture_case("upstream", version, command, flags, local_env)
             plain, _ = capture_case("plain", version, command, flags, local_env)
+            normalized, _ = capture_case("normalized", version, command, flags, local_env)
             guarded, reduced = capture_case("guarded", version, command, flags, local_env)
             assert guarded == reference, (label, reference, guarded)
             if code is not None:
@@ -180,13 +185,17 @@ def main():
             if label == "virtualenv site-packages fallback":
                 assert reference[1] == os.fsencode(base / "bin" / command) + b"\n", (label, reference)
             results.append(dict(case=label, status=reference[0], hook=os.fsdecode(reference[3][:-1]) if reference[3] is not None else None,
-                                plain_matches=plain == reference, guarded_matches=True,
+                                plain_matches=plain == reference, normalized_matches=normalized == reference, guarded_matches=True,
                                 basename_upstream=count, basename_guarded=reduced))
 
         for case in cases:
             check_case(*case)
-        (scratch / "-root").symlink_to(root, target_is_directory=True)
-        check_case("relative option-like PYENV_ROOT", "3.12.5", "study-hit", [], None, None, {"PYENV_ROOT": "-root"})
+        # Keep the hook search path absolute so discovery reaches basename even with a relative root.
+        relative_root = scratch / "-root"
+        relative_root.mkdir()
+        (relative_root / "versions").symlink_to(versions, target_is_directory=True)
+        check_case("relative option-like PYENV_ROOT", "3.12.5", "study-hit", [], None, None,
+                   {"PYENV_ROOT": "-root", "PYENV_HOOK_PATH": str(probe) + ":" + str(hookdir)})
         # Force a system interpreter in /bin and the empty --nosystem sentinel.
         # pyenv-prefix "" then emits the filesystem root, while the command itself is missing.
         sys_python = shutil.which("python3", path="/bin")
@@ -199,6 +208,15 @@ def main():
         assert {r["case"] for r in results if not r["plain_matches"]} >= {"one trailing slash", "one trailing LF"}
         normal = next(row for row in results if row["case"] == "installed")
         assert normal["basename_upstream"] - normal["basename_guarded"] == 1, normal
+        if args.bats:
+            for key in ("upstream", "guarded"):
+                directory = variants[key]
+                shutil.copytree(ROOT / "test", directory / "test", symlinks=True)
+                files = [str(directory / "test" / name) for name in ("which.bats", "exec.bats")]
+                process = subprocess.run([str(args.bats.resolve()), *files], cwd=directory, env=dict(os.environ, PATH=basepath), capture_output=True, text=True)
+                print(key, "Bats:", process.stdout, flush=True)
+                if process.returncode:
+                    raise RuntimeError(process.stderr or process.stdout)
 
         for label, version in (("installed", "3.12.5"), ("trailing slash", "alias///")):
             env = dict(environ, PYENV_VERSION=version)

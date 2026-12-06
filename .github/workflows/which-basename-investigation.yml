@@ -33,8 +33,11 @@ jobs:
           git -C "$RUNNER_TEMP/virtualenv" fetch --depth=1 https://github.com/pyenv/pyenv-virtualenv.git 88e2fc56ccaddc4d702938473257ac0208dad078
           git -C "$RUNNER_TEMP/virtualenv" checkout --detach FETCH_HEAD
           git fetch --no-tags --depth=1 https://github.com/pyenv/pyenv.git 0d59b8fb3e099796e88ec77fc3cd8415b54f1553
+          git init "$RUNNER_TEMP/bats"
+          git -C "$RUNNER_TEMP/bats" fetch --depth=1 https://github.com/bats-core/bats-core.git f7defb94362f2053a3e73d13086a167448ea9133
+          git -C "$RUNNER_TEMP/bats" checkout --detach FETCH_HEAD
       - name: Compare hook input, command result, process count and time
-        run: python3 investigation/which-basename/check.py "$RUNNER_TEMP/virtualenv" --out "$RUNNER_TEMP/results.json"
+        run: python3 investigation/which-basename/check.py "$RUNNER_TEMP/virtualenv" --bats "$RUNNER_TEMP/bats/bin/bats" --out "$RUNNER_TEMP/results.json"
       - uses: actions/upload-artifact@v4
         with:
           name: which-basename-${{ matrix.os }}
