@@ -1,0 +1,41 @@
+name: Which basename investigation
+
+on:
+  push:
+    branches:
+      - research/which-basename-3672
+    paths:
+      - 'investigation/which-basename/check.py'
+      - 'investigation/which-basename/operands.bash'
+      - '.github/workflows/which-basename-investigation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    if: github.repository == 'sqa2022/pyenv'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Fetch the pinned virtualenv hooks
+        shell: bash
+        run: |
+          git init "$RUNNER_TEMP/virtualenv"
+          git -C "$RUNNER_TEMP/virtualenv" fetch --depth=1 https://github.com/pyenv/pyenv-virtualenv.git 88e2fc56ccaddc4d702938473257ac0208dad078
+          git -C "$RUNNER_TEMP/virtualenv" checkout --detach FETCH_HEAD
+          git fetch --no-tags --depth=1 https://github.com/pyenv/pyenv.git 0d59b8fb3e099796e88ec77fc3cd8415b54f1553
+      - name: Compare hook input, command result, process count and time
+        run: python3 investigation/which-basename/check.py "$RUNNER_TEMP/virtualenv" --out "$RUNNER_TEMP/results.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: which-basename-${{ matrix.os }}
+          path: ${{ runner.temp }}/results.json
